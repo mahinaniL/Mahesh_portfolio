@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content1 %}
+<!-- About Section -->
+<head>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </head>
+<body>
+<div class="row my-5 align-items-center" style="padding: 40px 20px; background-color: #2f2937;padding-left: 100px">
+    <div class="col-md-4 d-flex justify-content-center">
+        <img src="{% static 'images/img2.jpeg' %}" alt="Mahesh Image" class="about_image" style="max-width: 250px; border-radius: 12px;">
+    </div>
+    <div class="col-md-8 text-light">
+        <h2 style="color: #00ffff;">Hello, I'm Mahesh</h2>
+        <p style="font-size: 18px; line-height: 1.6;">
+            I’m a <strong style="color: #ffd700;">Full Stack Developer</strong> based in Vijayawada, with <strong>2+ years of experience</strong> crafting responsive, efficient web applications.
+            I work with technologies like Python, Django, Flask, HTML, CSS, JavaScript, and various databases.
+        </p>
+        <p style="font-size: 16px; color: #ccc;">
+            Passionate about building clean UIs and scalable backends. I’m constantly learning and love creating things that solve real problems.
+        </p>
+    </div>
+</div>
+<h2>My <span>Skills</span></h2>
+
+  <div class="skills-section">
+    <!-- Technical Skills -->
+    <div class="technical">
+      <div class="skills-title">Technical Skills</div>
+
+      <div class="bar">
+        <div class="bar-info"><span>Python</span><span>60%</span></div>
+        <div class="bar-container"><div class="bar-fill" data-percent="60"></div></div>
+      </div>
+
+      <div class="bar">
+        <div class="bar-info"><span>Rest API</span><span>70%</span></div>
+        <div class="bar-container"><div class="bar-fill" data-percent="70"></div></div>
+      </div>
+      <div class="bar">
+        <div class="bar-info"><span>AWS</span><span>50%</span></div>
+        <div class="bar-container"><div class="bar-fill" data-percent="50"></div></div>
+      </div>
+      <div class="bar">
+        <div class="bar-info"><span>Pandas, Git Hub, Jupyter </span><span>70%</span></div>
+        <div class="bar-container"><div class="bar-fill" data-percent="70"></div></div>
+      </div>
+
+      <div class="bar">
+        <div class="bar-info"><span>HTML</span><span>80%</span></div>
+        <div class="bar-container"><div class="bar-fill" data-percent="80"></div></div>
+      </div>
+
+      <div class="bar">
+        <div class="bar-info"><span>CSS</span><span>85%</span></div>
+        <div class="bar-container"><div class="bar-fill" data-percent="85"></div></div>
+      </div>
+
+      <div class="bar">
+        <div class="bar-info"><span>JavaScript</span><span>60%</span></div>
+        <div class="bar-container"><div class="bar-fill" data-percent="60"></div></div>
+      </div>
+
+      <div class="bar">
+        <div class="bar-info"><span>ANGULAR</span><span>50%</span></div>
+        <div class="bar-container"><div class="bar-fill" data-percent="50"></div></div>
+      </div>
+      <div class="bar">
+        <div class="bar-info"><span>Flask</span><span>90%</span></div>
+        <div class="bar-container"><div class="bar-fill" data-percent="90"></div></div>
+      </div>
+      <div class="bar">
+        <div class="bar-info"><span>DJANGO</span><span>80%</span></div>
+        <div class="bar-container"><div class="bar-fill" data-percent="80"></div></div>
+      </div>
+      <div class="bar">
+        <div class="bar-info"><span>PostgreSQL</span><span>80%</span></div>
+        <div class="bar-container"><div class="bar-fill" data-percent="80"></div></div>
+      </div>
+      <div class="bar">
+        <div class="bar-info"><span>MySQL</span><span>80%</span></div>
+        <div class="bar-container"><div class="bar-fill" data-percent="80"></div></div>
+      </div><div class="bar">
+        <div class="bar-info"><span>Wordpress</span><span>100%</span></div>
+        <div class="bar-container"><div class="bar-fill" data-percent="100"></div></div>
+      </div>
+    </div>
+
+    <!-- Professional Skills -->
+    <div class="professional">
+      <div class="skills-title">Professional Skills</div>
+
+      <div class="circle-skill">
+        <div class="circle" data-percent="90">90%</div>
+        <div class="skill-label">Creativity</div>
+      </div>
+
+      <div class="circle-skill">
+        <div class="circle" data-percent="85">85%</div>
+        <div class="skill-label">Communication</div>
+      </div>
+
+      <div class="circle-skill">
+        <div class="circle" data-percent="75">75%</div>
+        <div class="skill-label">Problem Solving</div>
+      </div>
+
+      <div class="circle-skill">
+        <div class="circle" data-percent="85">85%</div>
+        <div class="skill-label">Teamwork</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Animate horizontal bars
+    document.querySelectorAll('.bar-fill').forEach(bar => {
+      const percent = bar.getAttribute('data-percent');
+      setTimeout(() => {
+        bar.style.width = percent + '%';
+      }, 500);
+    });
+  
+    // Animate circular skills
+    document.querySelectorAll('.circle').forEach(circle => {
+      const target = parseInt(circle.getAttribute('data-percent'));
+      let current = 0;
+      const interval = setInterval(() => {
+        current++;
+        if (current > target) {
+          clearInterval(interval);
+        } else {
+          circle.style.background = `conic-gradient(#00ffff ${current}%, #333 ${current}%)`;
+          circle.textContent = current + '%';
+        }
+      }, 15); // adjust speed here
+    });
+  </script>
+</body>
+
+{% endblock content1 %}

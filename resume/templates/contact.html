@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content1 %}
+<section class="contact-wrapper">
+  <!-- Contact Info -->
+  <div class="contact-card contact-info">
+    <h2>📞 Contact Information</h2>
+    <p><strong>Name:</strong> LAMU MAHESH VARMA</p>
+    <p><strong>Email:</strong> lamumahesh1997@gmail.com</p>
+    <p><strong>Phone:</strong> +91- 7729848330</p>
+    <p><strong>Address:</strong> Vijayawada, Andhra Pradesh</p>
+    <p><strong>LinkedIn:</strong>  https://www.linkedin.com/in/maheshvarma-lamu5978b7254/</p>
+  </div>
+
+  <!-- Contact Form -->
+  <div class="contact-card contact-form">
+    <h2>📬 Send a Message</h2>
+    
+    <form  class="" method="POST" >
+      {% csrf_token %}
+      
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input name='name' type="text" name="name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Your Email</label>
+        <input name='email' type="email" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Your Message</label>
+        <textarea name="message" rows="4" required></textarea>
+      </div>
+
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</section>
+
+{% if messages %}
+<div style="background: #dff0d8; padding: 10px; margin-bottom: 15px; border-radius: 10px; color: #3c763d;">
+  {% for message in messages %}
+    {{ message }}
+  {% endfor %}
+</div>
+{% endif %}
+
+<!-- Embedded CSS Styling -->
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #363657;
+    color: #333;
+    padding-left: 100px;
+  }
+
+  .contact-wrapper {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+  }
+
+  .contact-card {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    flex: 1 1 350px;
+    padding: 30px;
+    transition: transform 0.3s ease;
+  }
+
+  .contact-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .contact-info h2,
+  .contact-form h2 {
+    margin-bottom: 20px;
+    color: #0077cc;
+  }
+
+  .contact-info p {
+    margin: 10px 0;
+    font-size: 16px;
+  }
+
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 5px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    transition: border-color 0.3s ease;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: #0077cc;
+    outline: none;
+  }
+
+  button {
+    background-color: #0077cc;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  button:hover {
+    background-color: #005fa3;
+  }
+
+  @media (max-width: 768px) {
+    .contact-wrapper {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>
+{% endblock content1 %}

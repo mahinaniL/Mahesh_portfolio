@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content1 %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a2e;
+            color: #fff;
+        }
+
+        .home-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            padding: 40px;
+            animation: fadeIn 1.5s ease-in-out;
+            flex-wrap: wrap;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-pic {
+            border: 4px solid #00f2ff;
+            border-radius: 50%;
+            width: 220px;
+            height: 220px;
+            overflow: hidden;
+            margin-right: 50px;
+            box-shadow: 0 0 20px #00f2ff;
+            animation: glow 2s infinite alternate;
+            /* animation: float 3s ease-in-out infinite; */
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(10); }
+            50% { transform: translateY(-50px); }
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 10px #00f2ff;
+            }
+            to {
+                box-shadow: 0 0 20px #00f2ff, 0 0 30px #00f2ff;
+            }
+        }
+        
+
+        .content {
+            max-width: 500px;
+            text-align: left;
+        }
+
+        .content h2 {
+            font-size: 2.2rem;
+            color: #00f2ff;
+        }
+
+        .content h2 span {
+            color: #f1c40f;
+        }
+
+        .content h3 {
+            color: #f1c40f;
+            font-size: 1.5rem;
+            margin: 10px 0;
+        }
+
+        .content p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #ccc;
+            margin: 15px 0 30px;
+        }
+        .text{
+            color: #0e79e4;
+        }
+
+        .social-media {
+        margin: 20px 0;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .social-media a {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #6e8efb, #a777e3);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+        transition: transform 0.3s ease, background 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .social-media a:hover {
+        transform: scale(1.3) rotate(360deg);
+        background: linear-gradient(135deg, #f093fb, #f5576c);
+    }
+
+        .btn-style {
+            display: inline-block;
+            padding: 10px 25px;
+            background: #0984e3;
+            color: #fff;
+            font-weight: bold;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: background 0.3s ease, transform 0.3s;
+        }
+
+        .btn-style:hover {
+            background: #74b9ff;
+            transform: scale(1.3) rotate(360deg);
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+    
+        }
+        
+
+        @media (max-width: 100px) {
+            .home-container {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+                height: auto;
+            }
+
+            .profile-pic {
+                margin: 0 0 30px 0;
+                width: 180px;
+                height: 180px;
+                /* align-content: center; */
+            }
+            
+            .content {
+                text-align: center;
+            }
+
+            .content h2 {
+                font-size: 1.8rem;
+            }
+
+            .content h3 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+    
+    <!-- <script>
+        var typed = new Typed(".text", {
+            strings: ["Full-Stack Developer", "Python Developer", "Web Developer", "WordPress Developer"],
+            typeSpeed: 100,
+            backSpeed: 60,
+            backDelay: 1000,
+            loop: true
+        });
+    </script> -->
+
+</head>
+<body>
+    <div class="home-container">
+        <div class="profile-pic">
+            <img src="{% static 'images/img2.jpeg' %}" alt="Profile Image">
+        </div>
+        <div class="content">
+            <h2>Hi, I'm <span>Lamu Mahesh Varma</span></h2>
+            <h3>I am a <span class="text"></span></h3>
+            <p>In the extensive experience of 2 years, I have worked across frontend, backend, and database development.</p>
+
+            <div class="social-media">
+                <a href="#"><i class='bx bxl-facebook-circle'></i></a>
+                <a href="#"><i class='bx bxl-instagram'></i></a>
+                <a href="#"><i class='bx bxl-youtube'></i></a>
+                <a href="#"><i class='bx bxl-linkedin-square'></i></a>
+            </div>
+    
+    
+
+            <a href="{% url 'about' %}" class="btn-style">More About Me</a>
+        </div>
+    </div>
+
+
+    <!-- Typed.js Initialization -->
+<script>
+    var typed = new Typed(".text", {
+        strings: ["Full-Stack Developer", "Python Developer", "Web Developer", "WordPress Developer"],
+        typeSpeed: 100,
+        backSpeed: 60,
+        backDelay: 1000,
+        loop: true
+    });
+</script>
+
+
+</body>
+</html>
+{% endblock content1 %}

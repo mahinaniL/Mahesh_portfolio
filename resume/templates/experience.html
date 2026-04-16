@@ -1,0 +1,266 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content1 %}
+
+<div class="experience-section my-5 py-5 px-3">
+    <h2 class="text-center mb-5 text-primary">My Experience</h2>
+
+    <div class="experience-container">
+
+        <div class="experience-card">
+            <div class="experience-text">
+                <h4>Python Developer </h4>
+                <h6 class="text-muted">Great Lakes Shipping Pvt. Ltd</h6>
+                <small class="text-secondary">Oct 2025 – Present | Maharastra(remote)</small>
+                <p>
+                    Built REST APIs using Flask, handled large datasets, optimized SQL queries, 
+                    created data pipelines, performed analytics using Pandas, and automated reporting systems.
+                </p>
+            </div>
+            <div class="experience-img">
+                <img src="{% static 'images/shipping_image.jpg' %}" />
+            </div>
+        </div>
+
+        <!-- ================= NEW EXPERIENCE 6 ================= -->
+        <div class="experience-card">
+            <div class="experience-text">
+                <h4>Data Analyst / Automation Engineer</h4>
+                <h6 class="text-muted">Freelance / Internal Projects</h6>
+                <small class="text-secondary">2024 – Present</small>
+                <p>
+                    Built automation tools for report generation, data validation systems, 
+                    and dashboard analytics using Python, Pandas, and SQL.
+                </p>
+            </div>
+            <div class="experience-img">
+                <img src="{% static 'images/automation_img.jpeg' %}" />
+            </div>
+        </div>
+
+
+        <!-- ================= EXPERIENCE 1 ================= -->
+         <div class="experience-card">
+            <div class="experience-text">
+                <h4>Full Stack Developer</h4>
+                <h6 class="text-muted">Purple Technologies</h6>
+                <small class="text-secondary">Jan 2025 – Sep 2025 | Vijayawada</small>
+                <p>Working on AI-based web applications, full stack development, and production deployment systems.</p>
+            </div>
+            <div class="experience-img">
+                <img src="{% static 'images/web_img2.jpeg' %}" />
+            </div>
+        </div>
+        <!-- ================= EXPERIENCE 2 ================= -->
+
+        <!-- ================= EXPERIENCE 3 ================= -->
+        <div class="experience-card">
+            <div class="experience-text">
+                <h4>Web Developer</h4>
+                <h6 class="text-muted">Adept Talent</h6>
+                <small class="text-secondary">Nov 2023 – Dec 2024 | Vijayawada</small>
+                <p>Built e-commerce apps, review systems, and price comparison platforms using Python & Flask.</p>
+            </div>
+            <div class="experience-img">
+                <img src="{% static 'images/web_img.jpeg' %}" />
+            </div>
+        </div>
+
+        <!-- ================= EXPERIENCE 4 ================= -->
+        <div class="experience-card">
+            <div class="experience-text">
+                <h4>Python Full Stack Intern</h4>
+                <h6 class="text-muted">Skill Buzz</h6>
+                <small class="text-secondary">Jan 2022 – Dec 2022 | Remote</small>
+                <p>Developed Flask web apps, MySQL integration, APIs, and responsive UI using Bootstrap & JS.</p>
+            </div>
+            <div class="experience-img">
+                <img src="{% static 'images/coding_img1.jpeg' %}" />
+            </div>
+        </div>
+
+        <!-- ================= NEW EXPERIENCE 5 ================= -->
+
+        <div class="experience-card">
+            <div class="experience-text">
+                <h4>Electrical Engineer</h4>
+                <h6 class="text-muted">Power Grid Corporation</h6>
+                <small class="text-secondary">June 2021 – Dec 2021 | Hyderabad</small>
+                <p>Worked on substation automation, relay settings, SCADA systems, circuit protection units and switchgear panels.</p>
+            </div>
+            <div class="experience-img">
+                <img src="{% static 'images/EEE_company_img.jpeg' %}" />
+            </div>
+        </div>
+
+        <!-- ================= DJANGO LOOP ================= -->
+        {% for exp in experiences %}
+        <div class="experience-card">
+            <div class="experience-text">
+                <h4>{{ exp.position }}</h4>
+                <h6 class="text-muted">{{ exp.company }}</h6>
+                <small class="text-secondary">
+                    {{ exp.start_date }} – {% if exp.end_date %}{{ exp.end_date }}{% else %}Present{% endif %}
+                </small>
+                <p>{{ exp.description }}</p>
+            </div>
+
+            <div class="experience-img">
+                {% if exp.image %}
+                    <img src="{{ exp.image.url }}" />
+                {% else %}
+                    <img src="{% static 'images/default_exp.jpeg' %}" />
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+
+<style>
+    body{
+        padding-left: 100px;
+    }
+    .experience-section {
+    background-color: #f5f5f5;
+    border-radius: 12px;
+}
+
+.experience-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 0 20px;
+}
+
+.experience-card {
+    display: flex;
+    justify-content: space-between;
+    background-color: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.experience-card:hover {
+    transform: translateY(-5px);
+}
+
+.experience-text {
+    flex: 1;
+    padding-right: 20px;
+}
+
+.experience-img {
+    flex-shrink: 0;
+    width: 200px;
+}
+
+.experience-img img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+}
+
+.experience-text h2 {
+    color: #007BFF;
+    margin-bottom: 8px;
+}
+
+.experience-text p {
+    margin: 0;
+    font-size: 15px;
+    color: #333;
+}
+
+/* this is add experence in admin side  this is css code */
+
+        /* h1 {
+            text-align: center;
+            color: white;
+        } */
+        
+.experience-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 0 20px;
+}
+
+.experience-card {
+    display: flex;
+    justify-content: space-between;
+    background-color: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.experience-card:hover {
+    transform: translateY(-5px);
+}
+
+.experience-text {
+    flex: 1;
+    padding-right: 20px;
+}
+
+.experience-img {
+    flex-shrink: 0;
+    width: 200px;
+}
+
+.experience-img img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+}
+
+.experience-text h4 {
+    color: #007BFF;
+    margin-bottom: 8px;
+}
+
+.experience-text p {
+    margin: 0;
+    font-size: 15px;
+    color: #333;
+}
+/* *********************** */
+/* this is extra css for safety purpuse  while adding experence in admin side display in webpage */
+/* .experience-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: #fff;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.experience-text {
+    flex: 1;
+    padding-right: 20px;
+}
+
+.experience-img img {
+    width: 120px;
+    height: auto;
+    border-radius: 10px;
+} */
+
+</style>
+
+{%endblock content1%}

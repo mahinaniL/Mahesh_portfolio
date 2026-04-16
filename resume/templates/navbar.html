@@ -1,0 +1,242 @@
+<!-- templates/navbar.html -->
+<style>
+  /* Base Sidebar */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 180px;
+    background: linear-gradient(to bottom right, #2c3e50, #4ca1af);
+    padding: 20px 30px;
+    color: white;
+    z-index: 1000;
+    transition: left 0.3s ease-in-out;
+  }
+
+  .sidebar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+
+  .sidebar ul {
+    list-style-type: none;
+    padding: 0;
+  }
+
+  .sidebar ul li {
+    padding: 10px 0;
+  }
+
+  .sidebar ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  /* Menu icon */
+  .menu-icon {
+    display: none;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    font-size: 28px;
+    color: #fff;
+    background: #000;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 1100;
+  }
+
+  /* Main content */
+  .main-content {
+    margin-left: 220px;
+    padding: 30px;
+  }
+
+  /* Responsive override for mobile */
+  @media (max-width: 768px) {
+    .sidebar {
+      left: -100%;
+      width: 60%;
+    }
+
+    .sidebar.open {
+      left: 0;
+    }
+
+    .menu-icon {
+      display: block;
+    }
+
+    .main-content {
+      margin-left: 0;
+    }
+  }
+</style>
+<body>
+  <!-- ☰ Menu Icon -->
+  <div class="menu-icon" onclick="toggleMenu()">☰</div>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="logo">Mahesh</div>
+    <form class="d-flex mt-4" role="search">
+      <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+    </form>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="{% url 'about' %}">About</a></li>
+      <li><a href="{% url 'themes' %}">Themes</a></li>
+      <li><a href="{% url 'projects' %}">Projects</a></li>
+      <li><a href="{% url 'Experience' %}">Experience</a></li>
+
+
+      <li><a href="{% url 'Contact' %}">Contact</a></li>
+      <li><a href="{% url 'resume' %}">resume</a></li>
+    </ul>
+  </div>
+
+  <!-- Main content -->
+  <div class="main-content">
+    <!-- Your homepage or hero section -->
+  </div>
+</body>
+
+<script>
+  function toggleMenu() {
+    const sidebar = document.getElementById("sidebar");
+    sidebar.classList.toggle("open");
+  }
+  
+</script>
+
+
+
+
+
+<!-- this is working in two nav page display like big scrren & small screen with out disference -->
+
+<!-- templates/navbar.html -->
+<!-- <style>
+  .sidebar {
+    height: 100vh;
+    width: 200px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: linear-gradient(to bottom right, #2c3e50, #4ca1af);
+    padding-top: 40px;
+    color: white;
+    z-index: 1000;
+    padding-top: 20px;
+    height: 100vh;
+    padding: 15px 30px;
+  }
+
+  .sidebar .navbar-brand {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding-left: 20px;
+  }
+
+  .sidebar ul {
+    list-style-type: none;
+    padding-left: 0;
+    margin-top: 30px;
+  }
+
+  .sidebar ul li {
+    padding: 10px 20px;
+    transition: background 0.3s;
+    display: block;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .sidebar ul li:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .sidebar ul li a {
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    font-size: 1rem;
+  }
+
+  .sidebar form {
+    margin: 20px;
+  }
+
+  .main-content {
+    margin-left: 220px;
+    padding: 30px;
+  }
+  .menu-icon {
+            display: none;
+            font-size: 30px;
+            color: #fff;
+            cursor: pointer;
+        }
+        main {
+            margin-left: 220px;
+            padding: 30px;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 65px;
+                right: 0;
+                background-color: #1a1a2e;
+                width: 100%;
+                text-align: center;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .menu-icon {
+                display: flex;
+                font-size: 26px;
+                color: white;
+                margin-bottom: 10px;
+                cursor: pointer;
+            }
+           
+        }
+
+</style>
+<body>
+<nav>
+  <div class="sidebar">
+    <div class="logo">Mahesh</div>
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+    <form class="d-flex mt-4" role="search">
+      <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+    </form>
+    <ul id="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="{% url 'about' %}">About</a></li>
+      <li><a href="{% url 'themes' %}">Themes</a></li>
+      <li><a href="{% url 'projects' %}">Projects</a></li>
+      <li><a href="{% url 'Experience' %}">Experience</a></li>
+      <li><a href="{% url 'Contact' %}">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+</body>
+<script>
+  
+function toggleMenu() {
+        document.getElementById("nav-links").classList.toggle("active");
+    }
+    
+</script> -->

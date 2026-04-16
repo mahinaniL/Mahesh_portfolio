@@ -1,0 +1,348 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content1 %}
+<section>
+  <h2>My Projects</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>Great Lakes Shipping (Current Role)</h3>
+      <p>Python Developer - Built APIs, Data pipelines, SQL optimization, Pandas analytics</p>
+      <button class="btn" onclick="openModal(4)">View Project</button>
+    </div>
+
+    <div class="card">
+      <h3>Data Analytics Automation</h3>
+      <p>Automated PDF reports, vessel performance tracking, AWS S3 integration</p>
+      <button class="btn" onclick="openModal(5)">View Project</button>
+    </div>
+
+    <div class="card ">
+      <h3>Style Scanner</h3>
+      <p> Technologies Used: Python ,Angular, Html,Css, Java Script,
+        Django and SQl</p>
+      <span href="#" class="btn" onclick="openModal(0)">View Project</span>
+
+    </div>
+    <div class="card ">
+      <h3>Portfolio Site</h3>
+      <p>A responsive personal portfolio with animations, built using HTML/CSS/JS/Django/python/sql3.</p>
+      <a href="#" class="btn" onclick="openModal(1)">View Project</a>
+    </div>
+    <div class="card ">
+      <h3>The College Website</h3>
+      <p>Developed a full-stack shop with Flask, SQLite.</p>
+
+      <a href="#" class="btn" onclick="openModal(2)">View Project</a>
+    </div>
+    <div class="card ">
+      <h3>The moonclain.com</h3>
+      <p>The e-commerce  beauty platform .  this is online shooping WebSite..</p>
+      <a href="#" class="btn" onclick="openModal(2)">View Project</a>
+    </div>
+
+    <!-- this is html code extra added projects -->
+    <div class="card-grid">
+      {% for project in projects %}
+      <div class="card">
+        <h3>{{ project.title }}</h3>
+        
+        <p>{{ project.description }}</p>
+        {% if project.link %}
+        <a href="{{ project.link }}"  class="btn" onclick="openModal(2)" target="_blank">View Project</a>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <!-- up to here  -->
+
+  </div>
+</section>
+
+  <!-- Modals -->
+   <!-- this is current work and previous work   added here for new projects  -->
+  <div class="modal" id="modal4">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal(4)">&times;</span>
+      <h3>Great Lakes Shipping Pvt. Ltd</h3>
+      <p>
+        Worked as Python Developer. Built REST APIs using Flask, handled large datasets,
+        optimized SQL queries, created ETL pipelines, and improved system performance.
+      </p>
+      <img src="https://via.placeholder.com/600x300?text=Company+Work">
+    </div>
+  </div>
+
+  <div class="modal" id="modal5">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal(5)">&times;</span>
+      <h3>Data Analytics Automation</h3>
+      <p>
+        Built automation for reports, vessel analytics dashboards, and AWS S3 data processing pipelines.
+      </p>
+      <img src="https://via.placeholder.com/600x300?text=Analytics+Project">
+    </div>
+  </div>
+   <!-- ---------------------- -->
+  <div class="modal" id="modal0">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal(0)">&times;</span>
+      <h3>Style Scanners</h3>
+      <p> This project is useful for your wardrobe Through our
+        project A person can judge which dress will suite him/her.</p>
+      <img src="{% static 'images/fashon_img2.jpeg' %}" alt="fashion_img1">
+    </div>
+  </div>
+
+  <div class="modal" id="modal1">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal(1)">&times;</span>
+      <h3>Rolling Cubs</h3>
+      <p>A modern, fully responsive portfolio with smooth scroll, animations, and section transitions. Built with HTML, CSS, and JavaScript.</p>
+      <img src="C:\Users\hp\Desktop\purple\mahesh_protofolio\protofolio\firstproject\resume\static\images\project1_img2.JPG" alt="Portfolio">
+    </div>
+  </div>
+
+  <div class="modal" id="modal2">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal(2)">&times;</span>
+      <h3>College WebSite</h3>
+      <p>An e-commerce platform using Django. Features user registration, product catalog, cart management, and order system with admin backend.</p>
+      <img src="https://via.placeholder.com/600x300?text=E-commerce+Screenshot" alt="E-commerce">
+    </div>
+  </div>
+
+  <div class="modal" id="modal2">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal(2)">&times;</span>
+      <h3>The Moon Clain</h3>
+      <p>An e-commerce  beauty platform .  this is online shooping WebSite.</p>
+      <img src="https://via.placeholder.com/600x300?text=E-commerce+Screenshot" alt="E-commerce">
+    </div>
+  </div>
+<!-- 
+<div class="card-grid">
+    {% for project in projects %}
+        <div class="card">
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.description }}</p>
+            {% if project.link %}
+                <a href="{{ project.link }}" target="_blank">View Project</a>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div> -->
+
+<style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #26263d;;
+      color: var(--text-color);
+      scroll-behavior: smooth;
+      padding-left: 100px;
+    }
+
+    header {
+      background-color: var(--primary-color);
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 3rem;
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 1.2rem;
+    }
+
+    section {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background-color:rgb(126, 228, 194);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 30px rgba(218, 13, 13, 0.15);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: var(--primary-color);
+    }
+
+    .card p {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 18px;
+      background-color:rgb(18, 223, 223);
+      color: rgb(252, 2, 2);
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s;
+      
+    }
+    
+
+    .btn:hover {
+      background-color: #3498db;
+    }
+
+    /* this s extra added css  */
+    .card a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: cyan;
+            color: red;
+            text-decoration: none;
+            border-radius: 5px;
+    }
+    /* up to here */
+    footer {
+      background-color: #2c3e50;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    /* Animation on scroll */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease-out;
+    }
+
+    .fade-in.visible {
+      opacity: 10;
+      transform: translateY(0);
+    }
+    
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(121, 98, 98, 0.6);
+    }
+
+    .modal-content {
+      background-color:white;
+      margin: 10% auto;
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;
+      height: 50%;
+      animation: fadeIn 0.5s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-content img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-top: 10px;
+      position:relative;
+      height: 70%;
+      width: 90%;
+
+    }
+
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: #333;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+    
+
+    <script>
+        // Simple animation on scroll
+        const faders = document.querySelectorAll('.fade-in');
+        const appearOptions = {
+          threshold: 0.1,
+          rootMargin: '0px 0px -50px 0px'
+        };
+    
+        const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('visible');
+            appearOnScroll.unobserve(entry.target);
+          });
+        }, appearOptions);
+    
+        faders.forEach(fader => {
+          appearOnScroll.observe(fader);
+        });
+        function openModal(index) {
+      document.getElementById(`modal${index}`).style.display = 'block';
+    }
+
+    function closeModal(index) {
+      document.getElementById(`modal${index}`).style.display = 'none';
+    }
+
+    // Optional: close modal on outside click
+    window.onclick = function(e) {
+      for (let i = 0; i < 6; i++) {
+        const modal = document.getElementById(`modal${i}`);
+        if (e.target == modal) {
+          modal.style.display = 'none';
+        }
+      }
+    }
+    
+      </script>
+    
+
+{% endblock %}

@@ -1,0 +1,136 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Resume</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.14.305/pdf.min.js"></script>
+    <style>
+        body {
+            background:rgb(114, 136, 136);
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            max-width: fit-content;
+            padding-left: 20%;
+            
+        }
+        h1 {
+            animation: fadeInDown 1s ease;
+            margin-bottom: 20px;
+        }
+        .download-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            background-color: #007BFF;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background 0.3s;
+            
+            
+        }
+        .download-btn:hover {
+            background-color:rgb(10, 243, 243);
+        }
+        #pdf-controls {
+            margin: 10px 0;
+        }
+        button {
+            padding: 8px 15px;
+            margin: 0 10px;
+            font-size: 14px;
+            background-color: #007BFF;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #pdf-viewer {
+            width: 90%;
+            border: 2px solid #007BFF;
+            border-radius: 10px;
+            padding: 20px;
+            background: white;
+        }
+        canvas {
+            max-width: 100%;
+            height: auto;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <h1>My Resume</h1>
+
+    {% if resume %}
+        <a href="{{ resume.pdf_file.url }}" download class="download-btn">Download Resume (PDF)</a>
+
+        <div id="pdf-controls">
+            <button id="prev">Previous</button>
+            <span>Page <span id="page-num">1</span></span>
+            <button id="next">Next</button>
+        </div>
+
+        <div id="pdf-viewer"></div>
+
+        <script>
+            const url = "{{ resume.pdf_file.url }}";
+
+            let pdf = null;
+            let currentPage = 1;
+
+            const viewer = document.getElementById("pdf-viewer");
+
+            const renderPage = async (pageNumber) => {
+                viewer.innerHTML = "";
+                const page = await pdf.getPage(pageNumber);
+                const scale = 1.5;
+                const viewport = page.getViewport({ scale });
+
+                const canvas = document.createElement("canvas");
+                const context = canvas.getContext("2d");
+                canvas.height = viewport.height;
+                canvas.width = viewport.width;
+
+                await page.render({ canvasContext: context, viewport }).promise;
+                viewer.appendChild(canvas);
+
+                document.getElementById("page-num").textContent = currentPage;
+            };
+
+            const loadPDF = async () => {
+                const loadingTask = pdfjsLib.getDocument(url);
+                pdf = await loadingTask.promise;
+                renderPage(currentPage);
+            };
+
+            document.addEventListener("DOMContentLoaded", () => {
+                loadPDF();
+
+                document.getElementById("prev").addEventListener("click", () => {
+                    if (currentPage <= 1) return;
+                    currentPage--;
+                    renderPage(currentPage);
+                });
+
+                document.getElementById("next").addEventListener("click", () => {
+                    if (currentPage >= pdf.numPages) return;
+                    currentPage++;
+                    renderPage(currentPage);
+                });
+            });
+        </script>
+    {% else %}
+        <p>No resume uploaded yet.</p>
+    {% endif %}
+</body>
+</html>
